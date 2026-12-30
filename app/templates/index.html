@@ -8,6 +8,7 @@
       <input id="title" name="title">
       <button type="submit">Add task</button>
     </form>
+    <p>Tasks: {{ tasks|length }}</p>
     <ul>
       {% for task in tasks %}<li>{{ task }}</li>{% endfor %}
     </ul>
