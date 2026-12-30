@@ -1,5 +1,4 @@
-This is a Readme File
-
+This project has browser tests written with Playwright and pytest.
 ## Team
 - Developer: Claude
 - Tester: Hameetha
