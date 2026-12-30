@@ -20,3 +20,12 @@ def test_blank_task_is_ignored(page: Page, app_url):
     page.get_by_label("New task").fill("Learn Git")
     page.get_by_role("button", name="Add task").click()
     expect(page.get_by_role("listitem")).to_have_text(["Learn Git"])
+
+
+def test_tasks_are_listed_in_order(page: Page, app_url):
+    page.goto(app_url)
+    page.get_by_label("New task").fill("First")
+    page.get_by_role("button", name="Add task").click()
+    page.get_by_label("New task").fill("Second")
+    page.get_by_role("button", name="Add task").click()
+    expect(page.get_by_role("listitem")).to_have_text(["First", "Second"])    
