@@ -11,7 +11,7 @@ def create_app():
 
     @app.post("/tasks")
     def add_task():
-        title = request.form.get("title", "")
+        title = request.form.get("title", "").strip()
         if title:
             tasks.append(title)
         return redirect(url_for("index"))
