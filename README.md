@@ -1,4 +1,4 @@
-This is a Readme File
+Task Board is a small web app for keeping a list of tasks.
 
 ## Team
 - Developer: Claude
