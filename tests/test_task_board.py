@@ -28,4 +28,12 @@ def test_tasks_are_listed_in_order(page: Page, app_url):
     page.get_by_role("button", name="Add task").click()
     page.get_by_label("New task").fill("Second")
     page.get_by_role("button", name="Add task").click()
-    expect(page.get_by_role("listitem")).to_have_text(["First", "Second"])    
+    expect(page.get_by_role("listitem")).to_have_text(["First", "Second"])
+
+
+def test_task_count_goes_up(page: Page, app_url):
+    page.goto(app_url)
+    expect(page.get_by_text("Tasks: 0")).to_be_visible()
+    page.get_by_label("New task").fill("Learn Git")
+    page.get_by_role("button", name="Add task").click()
+    expect(page.get_by_text("Tasks: 1")).to_be_visible()        
