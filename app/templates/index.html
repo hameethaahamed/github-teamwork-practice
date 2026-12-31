@@ -8,6 +8,9 @@
       <input id="title" name="title">
       <button type="submit">Save task</button>
     </form>
+    <form method="post" action="/tasks/clear">
+      <button type="submit">Clear tasks</button>
+    </form>
     <p>Tasks: {{ tasks|length }}</p>
     <ul>
       {% for task in tasks %}<li>{{ task }}</li>{% endfor %}

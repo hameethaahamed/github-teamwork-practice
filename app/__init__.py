@@ -16,4 +16,9 @@ def create_app():
             tasks.append(title)
         return redirect(url_for("index"))
 
+    @app.post("/tasks/clear")
+    def clear_tasks():
+        tasks.clear()
+        return redirect(url_for("index"))
+
     return app
