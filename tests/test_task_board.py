@@ -36,4 +36,15 @@ def test_task_count_goes_up(page: Page, app_url):
     expect(page.get_by_text("Tasks: 0")).to_be_visible()
     page.get_by_label("New task").fill("Learn Git")
     page.get_by_role("button", name="Save task").click()
-    expect(page.get_by_text("Tasks: 1")).to_be_visible()        
+    expect(page.get_by_text("Tasks: 1")).to_be_visible()
+
+
+def test_clear_tasks_empties_the_board(page: Page, app_url):
+    page.goto(app_url)
+    for title in ["One", "Two", "Three"]:
+        page.get_by_label("New task").fill(title)
+        page.get_by_role("button", name="Save task").click()
+    expect(page.get_by_text("Tasks: 3")).to_be_visible()
+    page.get_by_role("button", name="Clear tasks").click()
+    expect(page.get_by_text("Tasks: 0")).to_be_visible()
+    expect(page.get_by_role("listitem")).to_have_count(0)
