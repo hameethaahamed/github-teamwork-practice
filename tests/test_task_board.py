@@ -48,3 +48,12 @@ def test_clear_tasks_empties_the_board(page: Page, app_url):
     page.get_by_role("button", name="Clear tasks").click()
     expect(page.get_by_text("Tasks: 0")).to_be_visible()
     expect(page.get_by_role("listitem")).to_have_count(0)
+
+
+def test_html_in_task_is_shown_as_text(page: Page, app_url):
+    page.goto(app_url)
+    page.get_by_label("New task").fill("<h1>Hello</h1>")
+    page.get_by_role("button", name="Save task").click()
+    expect(page.get_by_role("listitem")).to_have_text(["<h1>Hello</h1>"])
+    expect(page.locator("li h1")).to_have_count(0)
+    expect(page.get_by_role("heading", name="Hello")).to_have_count(0)
