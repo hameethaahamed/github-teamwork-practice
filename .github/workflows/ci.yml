@@ -25,3 +25,16 @@ jobs:
         with:
           name: playwright-traces
           path: test-results/
+
+  package:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: taskboard-app
+          path: |
+            app/
+            requirements.txt
